@@ -12,11 +12,11 @@ If any changes are made in the server codebase, it is sufficient to build the se
 
 The server can be started by this command:
 
-  mvn exec:java -Pkeycloak-server -Djboss.server.data.dir=<data dir> -f testsuite/utils/pom.xml
+  mvn exec:java -Pkeycloak-server -Dkeycloak.connectionsJpa.url=jdbc:h2:~/primesign-keycloak-data/test -f testsuite/utils/pom.xml
 
 Any IDE should also be able to start the debugger with this command.
 
-Set the system property `jboss.server.data.dir` to the data directory path.
+Set the system property `keycloak.connectionsJpa.url` sets the database connection string.
 Keycloak will save its database there.
 This is very helpful when making configuration changes on the gui that should persists between restarts of the server.
 
