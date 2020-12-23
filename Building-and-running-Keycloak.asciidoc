@@ -1,0 +1,27 @@
+Read the https://github.com/primesign/keycloak/blob/master/docs/building.md[Building Keycloak Guide].
+
+To build Keycloak run:
+
+  mvn install
+
+This is only required once before running it.
+
+If any changes are made in the server codebase, it is sufficient to build the server only:
+
+  mvn -Pdistribution -pl distribution/server-dist -am -Dmaven.test.skip clean install
+
+The server can be started by this command:
+
+  mvn exec:java -Pkeycloak-server -Djboss.server.data.dir=<data dir> -f testsuite/utils/pom.xml
+
+Any IDE should also be able to start the debugger with this command.
+
+Set the system property `jboss.server.data.dir` to the data directory path.
+Keycloak will save its database there.
+This is very helpful when making configuration changes on the gui that should persists between restarts of the server.
+
+There is also the command line switch `--debug` that enables a lot of debug output in the console.
+
+
+
+
